@@ -31,9 +31,6 @@ public class ApplicationUser {
     private Long id;
     @Column(nullable = false, length = 255)
     private String firstname;
-    @Column(nullable = false, length = 255)
-    private String lastname;
-    private Long matrNumber;
     private Boolean verified;
     private Boolean visible = true;
 
@@ -51,13 +48,11 @@ public class ApplicationUser {
     public ApplicationUser() {
     }
 
-    public ApplicationUser(String password, Boolean admin, String firstname, String lastname, Long matrNumber, ContactDetails details, boolean verified) {
+    public ApplicationUser(String password, Boolean admin, String firstname, ContactDetails details, boolean verified) {
         this.details = details;
         this.password = password;
         this.admin = admin;
         this.firstname = firstname;
-        this.lastname = lastname;
-        this.matrNumber = matrNumber;
         this.verified = verified;
     }
 }

@@ -1,7 +1,6 @@
 
 interface BaseUser {
   firstname: string;
-  lastname: string;
   email: string;
 }
 
@@ -23,7 +22,6 @@ export interface Subject {
 export interface CreateStudentDto extends BaseUser {
   password: string;
   repeatPassword: string;
-  matrNumber: number;
 }
 export interface SendPasswordResetDto {
   email: string;
@@ -35,8 +33,6 @@ export interface PasswordResetDto {
 
 export class StudentSubjectInfoDto {
   firstname: string;
-  lastname: string;
-  matrNumber: number;
   email: string;
   telNr: string;
   street: string;
@@ -49,8 +45,6 @@ export class StudentSubjectInfoDto {
 export class StudentDto implements BaseUser {
   id: number;
   firstname: string;
-  lastname: string;
-  matrNumber: number;
   email: string;
   telNr: string;
   street: string;
@@ -60,7 +54,6 @@ export class StudentDto implements BaseUser {
   isBanned: boolean;
 
   public static getAddressAsString(user: StudentDto): string {
-
     let addressParts = [];
     if (user.street) {
       if (user.city || user.areaCode) {
@@ -69,17 +62,14 @@ export class StudentDto implements BaseUser {
         addressParts.push(user.street);
       }
     }
-
     if (user.city) addressParts.push(user.city);
     if (user.areaCode) addressParts.push(user.areaCode);
-
     let address = addressParts.join(' ');
     return address;
   }
 }
 
 export class UserProfile extends StudentDto {
-  matrNumber: number;
   subjects: UserSubject[];
 }
 

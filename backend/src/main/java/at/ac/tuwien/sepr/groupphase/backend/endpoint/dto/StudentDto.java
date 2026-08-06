@@ -2,7 +2,6 @@ package at.ac.tuwien.sepr.groupphase.backend.endpoint.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
@@ -19,12 +18,6 @@ public class StudentDto {
 
     @NotBlank(message = "Firstname is mandatory")
     public String firstname;
-
-    @NotBlank(message = "Lastname is mandatory")
-    public String lastname;
-
-    @NotNull(message = "MatrNumber is mandatory")
-    public Long matrNumber;
 
     @NotBlank(message = "Email is mandatory")
     @Email(message = "Email should be valid")
@@ -49,9 +42,7 @@ public class StudentDto {
         StudentDto studentDto = new StudentDto();
         studentDto.setEmail(email);
         studentDto.setFirstname(firstname);
-        studentDto.setLastname(lastname);
         studentDto.setPassword(password);
-        studentDto.setMatrNumber(matrNumber);
         studentDto.setStreet(street);
         studentDto.setAreaCode(areaCode);
         studentDto.setCity(city);
@@ -63,8 +54,6 @@ public class StudentDto {
         return "ApplicationUserDto{"
             + "password='" + password + '\''
             + ", firstname='" + firstname + '\''
-            + ", lastname='" + lastname + '\''
-            + ", matrNumber=" + matrNumber
             + ", email='" + email + '\''
             + ", telNr='" + telNr + '\''
             + ", street='" + street + '\''

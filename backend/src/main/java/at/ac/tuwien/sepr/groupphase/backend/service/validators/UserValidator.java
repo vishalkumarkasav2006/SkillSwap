@@ -44,34 +44,21 @@ public class UserValidator {
             errors.add("Email cannot be null");
             throw new ValidationException("Errors while verifying user Data:", errors);
         }
-        if (!validate(toCreate.email)) {
-            errors.add("Email not valid, does it end in tuwien.ac.at or student.tuwien.ac.at");
-        }
         if (toCreate.email.length() > 255) {
             errors.add("Email is too long");
         }
-        if (toCreate.firstname.isEmpty()) {
-            errors.add("Name cannot be null");
+        if (toCreate.firstname == null || toCreate.firstname.isEmpty()) {
+            errors.add("Name cannot be empty");
             throw new ValidationException("Errors while verifying user Data:", errors);
         }
         if (toCreate.firstname.matches(VALIDATION_PATTERN_3)) {
-            errors.add("Name cannot be whitespace");
-        }
-        if (toCreate.lastname.isEmpty()) {
-            errors.add("Name cannot be null");
-            throw new ValidationException("Errors while verifying user Data:", errors);
-        }
-        if (toCreate.lastname.matches(VALIDATION_PATTERN_3)) {
             errors.add("Name cannot be whitespace");
         }
         if (toCreate.password.length() < 8) {
             errors.add("Password has to be at least of length 8");
         }
         if (toCreate.firstname.length() > 255) {
-            errors.add("First name has to be smaller than 255 characters");
-        }
-        if (toCreate.lastname.length() > 255) {
-            errors.add("Last name has to be smaller than 255 characters");
+            errors.add("Name has to be smaller than 255 characters");
         }
         if (!errors.isEmpty()) {
             throw new ValidationException("Errors while verifying user Data:", errors);

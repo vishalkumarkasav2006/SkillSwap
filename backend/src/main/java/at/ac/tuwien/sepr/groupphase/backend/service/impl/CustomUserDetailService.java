@@ -114,8 +114,6 @@ public class CustomUserDetailService implements UserService {
             encodedPassword,
             false,
             toCreate.firstname.trim().replaceAll("\\s+", " "),
-            toCreate.lastname.trim().replaceAll("\\s+", " "),
-            toCreate.matrNumber,
             details,
             false);
         emailService.sendVerificationEmail(toCreate, origin);
@@ -177,7 +175,6 @@ public class CustomUserDetailService implements UserService {
                     CreateStudentDto studentDto = new CreateStudentDto();
                     studentDto.setEmail(email);
                     studentDto.setFirstname(applicationUser.getFirstname());
-                    studentDto.setLastname(applicationUser.getLastname());
                     emailService.sendVerificationEmail(studentDto, origin);
                 }
             }
@@ -292,7 +289,6 @@ public class CustomUserDetailService implements UserService {
     public ApplicationUser updateUserIncludingMatrNr(String userEmail, UpdateStudentAsAdminDto applicationUserDto) throws ValidationException {
         LOGGER.trace("Updating user with email: {}", userEmail);
         ApplicationUser applicationUser = updateUser(userEmail, applicationUserDto);
-        applicationUser.setMatrNumber(applicationUserDto.matrNumber);
         // Save the updated ApplicationUser in the database
         return userRepository.save(applicationUser);
     }
@@ -309,7 +305,6 @@ public class CustomUserDetailService implements UserService {
         }
 
         applicationUser.setFirstname(user.firstname);
-        applicationUser.setLastname(user.lastname);
         applicationUser.getDetails().setTelNr(user.telNr);
         applicationUser.getDetails().getAddress().setStreet(user.street);
         applicationUser.getDetails().getAddress().setAreaCode(user.areaCode);
@@ -319,8 +314,8 @@ public class CustomUserDetailService implements UserService {
     }
 
     @Override
-    public Page<ApplicationUser> queryUsers(String fullname, Long matrNumber, Boolean hasBan, Pageable pageable, Boolean verified) {
+    public Page<ApplicationUser> queryUsers(String fullname, Boolean hasBan, Pageable pageable, Boolean verified) {
         LOGGER.trace("Getting all users");
-        return userRepository.findAllByFullnameOrMatrNumber(fullname, matrNumber, hasBan, verified, pageable);
+        return userRepository.findAllByFullnameOrMatrNumber(fullname, hasBan, verified, pageable);
     }
 }

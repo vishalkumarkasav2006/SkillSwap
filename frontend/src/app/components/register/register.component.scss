@@ -1,9 +1,172 @@
-$link-color: #436F9C;
-$link-hover-color: #FFA500;
+// Shared with login — the auth-page layout is defined in login.component.scss
+// and we reuse the same class names here.
 
-a {
-  color: $link-color;
-  &:hover {
-    color: $link-hover-color;
-  }
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.auth-container {
+  display: flex;
+  width: 100%;
+  max-width: 900px;
+  min-height: 580px;
+  background: rgba(20, 25, 45, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(59, 130, 246, 0.15);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.auth-brand-panel {
+  width: 38%;
+  padding: 48px 32px;
+  background: linear-gradient(160deg, rgba(37, 99, 235, 0.25), rgba(29, 43, 95, 0.6));
+  border-right: 1px solid rgba(59, 130, 246, 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.brand-logo {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
+}
+
+.logo-icon {
+  font-size: 2rem;
+  font-weight: 700;
+  color: white;
+  font-family: 'Inter', sans-serif;
+}
+
+.brand-name {
+  font-size: 1.75rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #60a5fa, #93c5fd);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+}
+
+.brand-tagline {
+  color: rgba(148, 163, 184, 0.9);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.brand-features {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(203, 213, 225, 0.85);
+  font-size: 0.83rem;
+}
+
+.feature-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3b82f6;
+  flex-shrink: 0;
+  box-shadow: 0 0 6px rgba(59, 130, 246, 0.6);
+}
+
+.auth-form-panel {
+  flex: 1;
+  padding: 44px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.form-header {
+  margin-bottom: 22px;
+}
+
+.form-header h3 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  margin-bottom: 6px;
+}
+
+.auth-form .form-group label {
+  color: #94a3b8;
+  font-size: 0.82rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.hint {
+  color: #64748b;
+  font-weight: 400;
+  font-size: 0.78rem;
+}
+
+.toggle-pw {
+  cursor: pointer;
+  user-select: none;
+  color: #64748b;
+  background: rgba(15, 20, 40, 0.5) !important;
+  border: 1px solid rgba(100, 130, 200, 0.2) !important;
+  border-left: none !important;
+}
+
+.sign-up-btn {
+  height: 46px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.signin-link {
+  margin-top: 18px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.88rem;
+}
+.signin-link a {
+  color: #60a5fa;
+  font-weight: 600;
+  text-decoration: none;
+}
+.signin-link a:hover { text-decoration: underline; }
+
+/* Verification panel */
+.verify-panel {
+  align-items: center;
+  text-align: center;
+}
+
+.verify-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 640px) {
+  .auth-container { flex-direction: column; }
+  .auth-brand-panel { width: 100%; border-right: none; border-bottom: 1px solid rgba(59, 130, 246, 0.12); padding: 28px; }
+  .auth-form-panel { padding: 28px; }
 }

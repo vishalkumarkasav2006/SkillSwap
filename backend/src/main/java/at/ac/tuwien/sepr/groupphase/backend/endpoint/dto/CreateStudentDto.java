@@ -17,12 +17,6 @@ public class CreateStudentDto {
     @NotBlank(message = "Firstname is mandatory")
     public String firstname;
 
-    @NotBlank(message = "Lastname is mandatory")
-    public String lastname;
-
-    @NotNull(message = "MatrNumber is mandatory")
-    public Long matrNumber;
-
     @NotBlank(message = "Email is mandatory")
     @Email(message = "Email should be valid")
     public String email;

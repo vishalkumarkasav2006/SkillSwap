@@ -68,7 +68,7 @@ public interface UserService extends UserDetailsService {
      * @param verified  if the user is verified
      * @return a list of all users
      */
-    Page<ApplicationUser> queryUsers(String fullname, Long matrNumber, Boolean hasBan, Pageable pageable, Boolean verified);
+    Page<ApplicationUser> queryUsers(String fullname, Boolean hasBan, Pageable pageable, Boolean verified);
 
     /**
      * Creates a new User in the database.

@@ -20,8 +20,6 @@ export class RegisterComponent {
 
   createUser: CreateStudentDto = {
     firstname: "",
-    lastname: "",
-    matrNumber: null,
     email: "",
     password: "",
     repeatPassword: ""
